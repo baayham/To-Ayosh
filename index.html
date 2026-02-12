@@ -2,15 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>إلى أيوشة ❤️</title>
     <style>
         body { font-family: 'Arial', sans-serif; text-align: center; background-color: #fff0f5; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 400px; position: relative; z-index: 10; }
-        h1 { color: #d63384; font-size: 24px; margin-bottom: 20px; }
-        .btn { padding: 12px 25px; font-size: 18px; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: bold; text-decoration: none; display: inline-block; margin: 10px; }
-        .yes-btn { background-color: #ff4d6d; color: white; }
-        .no-btn { background-color: #eee; color: #555; position: absolute; white-space: nowrap; transition: 0.1s; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 400px; min-height: 350px; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        h1 { color: #d63384; font-size: 24px; margin-bottom: 20px; direction: ltr; }
+        .btn { padding: 12px 25px; font-size: 18px; border: none; border-radius: 50px; cursor: pointer; transition: 0.2s; font-weight: bold; text-decoration: none; display: inline-block; margin: 10px; z-index: 20; }
+        .yes-btn { background-color: #ff4d6d; color: white; position: relative; }
+        .no-btn { background-color: #eee; color: #555; position: absolute; transition: 0.2s ease-out; white-space: nowrap; }
         .whatsapp-btn { background-color: #25d366; color: white; margin-top: 20px; animation: pulse 1.5s infinite; line-height: 1.4; }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
         .hidden { display: none; }
@@ -29,7 +29,7 @@
         </div>
 
         <div id="step2" class="hidden">
-            <h1 style="font-size: 30px;">أحلى "إي" بالدنيا كلها!</h1>
+            <h1 style="font-size: 30px; direction: rtl;">أحلى "إي" بالدنيا كلها!</h1>
             <div style="font-size: 70px; margin: 10px 0;">❤️</div>
             <a id="waLink" href="#" class="btn whatsapp-btn">وافقتي يا عمري 🫠 أي كبسي هون وخبريني ❤️</a>
         </div>
@@ -41,25 +41,32 @@
 
         function moveNo() {
             const btn = document.getElementById('noBtn');
-            btn.innerText = noTexts[Math.min(noCount, noTexts.length - 1)];
+            const card = document.getElementById('mainCard');
+            
+            // تحديث النص بشكل دائري
+            btn.innerText = noTexts[noCount % noTexts.length];
             noCount++;
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 40) + 20;
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 40) + 20;
-            btn.style.left = x + 'px';
-            btn.style.top = y + 'px';
+
+            // حساب الحدود جوا الكرت بس
+            const padding = 20;
+            const maxX = card.clientWidth - btn.clientWidth - padding;
+            const maxY = card.clientHeight - btn.clientHeight - padding;
+
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
         }
 
         function celebrate() {
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
-            let finalMsg = "";
-            if (noCount === 0) {
-                finalMsg = "موافقة 🫣 ❤️";
-            } else {
-                finalMsg = "موافقة بعد ما عذبتني و كبست ال لا " + noCount + " مرة و ال لا عم تهرب مني! بس بالأخير أي موافقة 🫣❤️";
-            }
-            const waUrl = "https://wa.me/4917684604293?text=" + encodeURIComponent(finalMsg);
-            document.getElementById('waLink').href = waUrl;
+            
+            let finalMsg = noCount === 0 ? "موافقة 🫣 ❤️" : `موافقة بعد ما عذبتني و كبست ال لا ${noCount} مرة و ال لا عم تهرب مني! بس بالأخير أي موافقة 🫣❤️`;
+            
+            document.getElementById('waLink').href = "https://wa.me/4917684604293?text=" + encodeURIComponent(finalMsg);
+
             for (let i = 0; i < 60; i++) {
                 setTimeout(createRose, i * 100);
             }
