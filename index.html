@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أيوشة ❤️</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; text-align: center; background-color: #fff0f5; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 400px; position: relative; z-index: 10; }
+        h1 { color: #d63384; font-size: 24px; margin-bottom: 20px; }
+        .btn { padding: 12px 25px; font-size: 18px; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: bold; text-decoration: none; display: inline-block; margin: 10px; }
+        .yes-btn { background-color: #ff4d6d; color: white; }
+        .no-btn { background-color: #eee; color: #555; position: absolute; white-space: nowrap; transition: 0.1s; }
+        .whatsapp-btn { background-color: #25d366; color: white; margin-top: 20px; animation: pulse 1.5s infinite; line-height: 1.4; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .hidden { display: none; }
+        .rose { position: fixed; font-size: 25px; pointer-events: none; z-index: 1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="step1">
+            <div style="font-size: 50px;">🌹</div>
+            <h1>Ayoosh, will you be my Valentine?</h1>
+            <button class="btn yes-btn" onclick="celebrate()">أكيد موافقة! 😍</button>
+            <button class="btn no-btn" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">لا 😜</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <h1 style="font-size: 30px;">أحلى "إي" بالدنيا كلها!</h1>
+            <div style="font-size: 70px; margin: 10px 0;">❤️</div>
+            <a id="waLink" href="#" class="btn whatsapp-btn">وافقتي يا عمري 🫠 أي كبسي هون وخبريني ❤️</a>
+        </div>
+    </div>
+
+    <script>
+        const noTexts = ["أيوشة فكري مرتين!", "يا ويلي منك", "متاكدة؟ 😉", "قولي أي خلصينا 😂", "ما في مهرب!"];
+        let noCount = 0;
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.innerText = noTexts[Math.min(noCount, noTexts.length - 1)];
+            noCount++;
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 40) + 20;
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            let finalMsg = "";
+            if (noCount === 0) {
+                finalMsg = "موافقة 🫣 ❤️";
+            } else {
+                finalMsg = "موافقة بعد ما عذبتني و كبست ال لا " + noCount + " مرة و ال لا عم تهرب مني! بس بالأخير أي موافقة 🫣❤️";
+            }
+            const waUrl = "https://wa.me/4917684604293?text=" + encodeURIComponent(finalMsg);
+            document.getElementById('waLink').href = waUrl;
+            for (let i = 0; i < 60; i++) {
+                setTimeout(createRose, i * 100);
+            }
+        }
+
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.innerHTML = "🌹";
+            rose.className = 'rose';
+            rose.style.left = Math.random() * 100 + 'vw';
+            rose.style.top = '-50px';
+            rose.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(rose);
+            setTimeout(() => rose.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
